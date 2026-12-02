@@ -1,0 +1,3 @@
+# Review before trusting the repository. No credentials included.
+[mcp_servers.elevencreative]
+url = "https://api.elevenlabs.io/v1/mcp-creative"

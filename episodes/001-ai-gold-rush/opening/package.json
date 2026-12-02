@@ -1,0 +1,28 @@
+{
+  "name": "ai-gold-rush-opening",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "browser": "remotion browser ensure",
+    "render": "remotion render src/index.tsx OpeningPrototype out/opening-preview.mp4",
+    "check-assets": "node scripts/check-assets.mjs",
+    "render:final": "remotion render src/index.tsx OpeningPrototype out/opening-final.mp4"
+  },
+  "dependencies": {
+    "remotion": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0"
+  },
+  "overrides": {
+    "@remotion/renderer": {
+      "ws": "8.23.1"
+    }
+  }
+}

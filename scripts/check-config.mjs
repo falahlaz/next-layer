@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const root='episodes/001-ai-gold-rush/opening';
+const read=(p)=>JSON.parse(fs.readFileSync(p,'utf8'));
+const channel=read('brand/channel.json');const visual=read('brand/visual.json');const audio=read('brand/audio.json');
+assert.equal(channel.displayName,'Next Layer');assert.equal(visual.textPolicy.burnedInCaptions,false);assert.equal(audio.musicProvider,'ElevenLabs');
+const shots=read(`${root}/src/timeline.json`);assert.deepEqual(shots,read(`${root}/shot-list.json`));
+let end=0;for(const s of shots){assert.ok(s.end>s.start);assert.equal(s.start,end);assert.ok(!Object.hasOwn(s,'caption'));end=s.end;}assert.equal(end,38);
+const code=fs.readFileSync(`${root}/src/index.tsx`,'utf8');assert.ok(!/shot\.(caption|narrationCue)/.test(code),'Do not render narration text');assert.ok(code.includes('music-elevenlabs.wav'));assert.ok(code.includes('draftLabel&&exists(\'music-draft.wav\')'));
+console.log('Config and timeline checks passed. These are static checks, not a render or audiovisual review.');

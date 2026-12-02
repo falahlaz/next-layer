@@ -1,0 +1,22 @@
+{
+  "name": "next-layer-studio",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "install:pilot": "npm --prefix episodes/001-ai-gold-rush/opening ci",
+    "browser:pilot": "npm --prefix episodes/001-ai-gold-rush/opening run browser",
+    "studio:pilot": "npm --prefix episodes/001-ai-gold-rush/opening run studio",
+    "check:pilot": "node scripts/check-pilot.mjs",
+    "preview:pilot": "npm --prefix episodes/001-ai-gold-rush/opening run render -- --scale=0.5 --concurrency=1",
+    "final:pilot": "node scripts/final-pilot.mjs",
+    "search:footage": "node --env-file=.env scripts/search-footage.mjs",
+    "download:footage": "node --env-file=.env scripts/download-footage.mjs",
+    "qc:video": "node scripts/qc-video.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "check:config": "node scripts/check-config.mjs"
+  }
+}
